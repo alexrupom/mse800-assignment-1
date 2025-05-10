@@ -1,29 +1,5 @@
 # README #
-
-This README would normally document whatever steps are necessary to get your application up and running.
-
-### What is this repository for? ###
-
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
-
-### How do I get set up? ###
-
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
-
-### Contribution guidelines ###
-
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+We will be developing a Car Rental System that includes four major features. The first feature is User Management, where user registration and login functionality will be handled. We will also include different user roles—customers and admins—each with different levels of access to the system.
+The second feature is Car Management, which allows admins to add, edit, and delete cars in the system.
+The third feature is Rental Booking, where customers can view available cars for rent, along with each car’s specifications. This feature will allow customers to choose a car, select the rental duration, and proceed with booking. Based on the input, the Rental Management system will calculate the total rental charge.
+The final feature is Rental Management, where the admin can approve or decline rental requests. Customers will be able to see the status of their request, including whether the car has been approved, on their dashboard.
