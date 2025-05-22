@@ -4,14 +4,20 @@ class BaseModel:
   def __init__(self):
     self.conn = create_connection()
     self.cursor = self.conn.cursor()
-      
+
   def create_entity(self, query, params):
     self.cursor.execute(query, params)
     self.conn.commit()
     self.conn.close()
-  
+
   def find(self, query, params):
     entity = self.cursor.execute(query, params).fetchone()
     self.conn.commit()
     self.conn.close()
     return entity
+
+  def find_all(self, query, params):
+    entities = self.cursor.execute(query, params).fetchall()
+    self.conn.commit()
+    self.conn.close()
+    return entities

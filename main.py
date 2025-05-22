@@ -1,4 +1,5 @@
-from db.database import create_tables
+from db.database import prepare_database
+from db.seed import create_default
 from models.user_model import UserModel
 from services.authentication import Authentication
 
@@ -38,7 +39,8 @@ def customer_menu():
         print("Invalid choice. Try again.")
 
 def login_main():
-  create_tables()
+  prepare_database()
+  create_default()
   while True:
     print("\n==== Car Rental System ====")
     print("1. Login")
@@ -59,7 +61,7 @@ def login_main():
       name = input("Enter name: ")
       email_address = input("Enter email address: ")
       password = input("Enter password: ")
-      UserModel().create_customer(name, email_address, password)
+      UserModel().create_user(name, email_address, password)
     elif choice == '0':
       print("Goodbye!")
       break
