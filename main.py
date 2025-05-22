@@ -1,27 +1,70 @@
 from db.database import create_tables
+from models.user_model import UserModel
+from services.authentication import Authentication
 
-def menu():
-  print("\n==== Car Rental System ====")
-  print("1. Login")
-  print("2. New User")
-  print("0. Exit")
+def admin_menu():
+  while True:
+    print("\n==== Admin Menu ====")
+    print("1. View Users")
+    print("3. Logout")
 
-def main():
+    choice = input("Select an option: ")
+
+    if choice == '1':
+      print("All users:")
+    elif choice == '3':
+      print("Logging out")
+      break
+    else:
+        print("Invalid choice. Try again.")
+
+def customer_menu():
+  while True:
+    print("\n==== Customer Menu ====")
+    print("1. View Profile")
+    print("2. Browse Cars")
+    print("3. Logout")
+
+    choice = input("Select an option: ")
+
+    if choice == '1':
+        print("Displaying your profile")
+    elif choice == '2':
+        print("Showing available cars")
+    elif choice == '3':
+        print("Logging out")
+        break
+    else:
+        print("Invalid choice. Try again.")
+
+def login_main():
   create_tables()
   while True:
-    menu()
+    print("\n==== Car Rental System ====")
+    print("1. Login")
+    print("2. New User")
+    print("0. Exit")
     choice = input("Select an option (0-2): ")
+
     if choice == '1':
       email_address = input("Enter email address: ")
       password = input("Enter password: ")
-      login_user(email_address, password)
+      current_user = Authentication(email_address, password).login_user()
+      if current_user:
+        if current_user['is_admin'] == True:
+          admin_menu()
+        else:
+          customer_menu()
     elif choice == '2':
-      users = view_users()
-      for user in users:
-          print(user)
-
+      name = input("Enter name: ")
+      email_address = input("Enter email address: ")
+      password = input("Enter password: ")
+      UserModel().create_customer(name, email_address, password)
     elif choice == '0':
       print("Goodbye!")
       break
     else:
       print("Invalid choice, try again.")
+
+if __name__ == "__main__":
+    login_main()
