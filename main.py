@@ -3,8 +3,9 @@ from db.seed import create_default
 from models.user_model import UserModel
 from services.authentication import Authentication
 
-def admin_menu():
+def admin_menu(current_user):
   while True:
+    print(f"Login successful! Welcome Admin, {current_user['name']}.")
     print("\n==== Admin Menu ====")
     print("1. View Users")
     print("3. Logout")
@@ -19,8 +20,9 @@ def admin_menu():
     else:
         print("Invalid choice. Try again.")
 
-def customer_menu():
+def customer_menu(current_user):
   while True:
+    print(f"Login successful! Welcome Customer, {current_user['name']}.")
     print("\n==== Customer Menu ====")
     print("1. View Profile")
     print("2. Browse Cars")
@@ -54,14 +56,16 @@ def login_main():
       current_user = Authentication(email_address, password).login_user()
       if current_user:
         if current_user['is_admin'] == True:
-          admin_menu()
+          admin_menu(current_user)
         else:
-          customer_menu()
+          customer_menu(current_user)
     elif choice == '2':
       name = input("Enter name: ")
       email_address = input("Enter email address: ")
       password = input("Enter password: ")
       UserModel().create_user(name, email_address, password)
+      current_user = Authentication(email_address, password).login_user()
+      customer_menu(current_user)
     elif choice == '0':
       print("Goodbye!")
       break
