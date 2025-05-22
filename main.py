@@ -8,13 +8,19 @@ def admin_menu(current_user):
     print(f"Login successful! Welcome Admin, {current_user['name']}.")
     print("\n==== Admin Menu ====")
     print("1. View Users")
-    print("3. Logout")
+    print("2. Add new Admin")
+    print("0. Logout")
 
     choice = input("Select an option: ")
 
     if choice == '1':
       print("All users:")
-    elif choice == '3':
+    elif choice == '2':
+      name = input("Enter name: ")
+      email_address = input("Enter email address: ")
+      password = input("Enter password: ")
+      UserModel().create_user(name, email_address, password, True)
+    elif choice == '0':
       print("Logging out")
       break
     else:
@@ -26,7 +32,7 @@ def customer_menu(current_user):
     print("\n==== Customer Menu ====")
     print("1. View Profile")
     print("2. Browse Cars")
-    print("3. Logout")
+    print("0. Logout")
 
     choice = input("Select an option: ")
 
@@ -34,7 +40,7 @@ def customer_menu(current_user):
         print("Displaying your profile")
     elif choice == '2':
         print("Showing available cars")
-    elif choice == '3':
+    elif choice == '0':
         print("Logging out")
         break
     else:
