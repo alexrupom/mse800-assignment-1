@@ -1,4 +1,6 @@
 from models.user_model import UserModel
+from factories.user import UserFactory
+
 def create_default():
   create_default_admin()
 
@@ -7,7 +9,4 @@ def create_default_admin():
   if any(admin_users):
     return None
   else:
-    name = 'John Doe'
-    email = 'admin@test.com'
-    password = 'asdasd123'
-    UserModel().create_user(name, email, password, True)
+    UserFactory.create_admin()
