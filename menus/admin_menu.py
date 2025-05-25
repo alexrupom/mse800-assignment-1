@@ -10,9 +10,10 @@ class AdminMenu:
       print("\n==== Admin Menu ====")
       print("1. View Profile")
       print("2. Update Profile")
-      print("2. View All Admins")
-      print("3. Add new Admin")
-      print("4. View All Customers")
+      print("3. View All Admins")
+      print("4. Add new Admin")
+      print("5. View All Customers")
+      print("6. Search Customer by Name")
       print("0. Logout")
 
       choice = input("Select an option: ")
