@@ -5,7 +5,6 @@ class UserModel(BaseModel):
   def create_user(self, name, email, password, is_admin = False):
     try:
       self.create_entity("INSERT INTO users (name, email, password, is_admin) VALUES (?, ?, ?, ?)", (name, email, password, is_admin))
-      print(" User added successfully.")
     except sqlite3.IntegrityError as e:
       print("Insert failed:", e)
 
