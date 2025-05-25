@@ -1,5 +1,5 @@
 from models.user_model import UserModel
-from services.authentication import Authentication
+from forms.user_form import UserForm
 
 class CustomerMenu:
   def __init__(self, current_user):
@@ -7,18 +7,23 @@ class CustomerMenu:
 
   def load(self):
     while True:
-      print(f"Login successful! Welcome Customer, {self.current_user['name']}.")
       print("\n==== Customer Menu ====")
       print("1. View Profile")
-      print("2. Browse Cars")
+      print("2. Update Profile")
       print("0. Logout")
 
       choice = input("Select an option: ")
 
       if choice == '1':
         print("Displaying your profile")
+        print(f"Name: {self.current_user['name']}")
+        print(f"Email: {self.current_user['email']}")
       elif choice == '2':
-        print("Showing available cars")
+        print("Updating profile")
+        user_form = UserForm()
+        user_form.take_input()
+        UserModel().update_user(user_form.name, user_form.email_address, user_form.password, self.current_user['id'])
+        print("Updated successfully.")
       elif choice == '0':
         print("Logging out")
         break

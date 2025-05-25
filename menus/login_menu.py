@@ -19,8 +19,10 @@ class LoginMenu:
         current_user = Authentication(email_address, password).login_user()
         if current_user:
           if current_user["is_admin"] == True:
+            print(f"Login successful! Welcome Admin, {current_user['name']}.")
             AdminMenu(current_user).load()
           else:
+            print(f"Login successful! Welcome Customer, {current_user['name']}.")
             CustomerMenu(current_user).load()
       elif choice == "2":
         user_form = UserForm()
