@@ -21,6 +21,7 @@ class AdminMenu:
         user_form = UserForm()
         user_form.take_input()
         UserModel().create_user(user_form.name, user_form.email_address, user_form.password, True)
+        print("Admin user is added successfully!!!")
       elif choice == '0':
         print("Logging out")
         break
