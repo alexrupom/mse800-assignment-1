@@ -10,11 +10,8 @@ class UserModel(BaseModel):
       print("Insert failed:", e)
 
   def find_by_email(self, email):
-    try:
-      user = self.find("SELECT * FROM users WHERE email = ?", (email,))
-      return user
-    except sqlite3.IntegrityError as e:
-      print("Insert failed:", e)
+    user = self.find("SELECT * FROM users WHERE email = ?", (email,))
+    return user
 
   def find_all_by_admins(self):
     admin_users = self.find_all("SELECT * FROM users WHERE is_admin == ?", (True,))
