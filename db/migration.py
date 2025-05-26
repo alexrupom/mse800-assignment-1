@@ -1,10 +1,23 @@
 def create_user_table(cursor):
   cursor.execute('''
-      CREATE TABLE IF NOT EXISTS users (
-          id INTEGER PRIMARY KEY AUTOINCREMENT,
-          name TEXT NOT NULL,
-          email TEXT NOT NULL UNIQUE,
-          password TEXT NOT NULL,
-          is_admin BOOLEAN NOT NULL DEFAULT FALSE
-      )
+    CREATE TABLE IF NOT EXISTS users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL UNIQUE,
+      password TEXT NOT NULL,
+      is_admin BOOLEAN NOT NULL DEFAULT FALSE
+    )
+  ''')
+
+def create_car_table(cursor):
+  cursor.execute('''
+    CREATE TABLE IF NOT EXISTS cars (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      manufacturer TEXT NOT NULL,
+      model TEXT NOT NULL,
+      year INTEGER NOT NULL,
+      mileage INTEGER NOT NULL,
+      minimum_rent_period INTEGER NOT NULL,
+      maximum_rent_period INTEGER NOT NULL
+    )
   ''')
