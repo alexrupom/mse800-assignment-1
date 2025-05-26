@@ -1,5 +1,5 @@
 import sqlite3
-from db.migration import create_user_table
+from db.migration import create_user_table, create_car_table
 
 def create_connection():
   connection = sqlite3.connect("db/car_rental.db")
@@ -13,5 +13,6 @@ def create_tables():
   conn = create_connection()
   cursor = conn.cursor()
   create_user_table(cursor)
+  create_car_table(cursor)
   conn.commit()
   conn.close()

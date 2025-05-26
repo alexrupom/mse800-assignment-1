@@ -23,6 +23,10 @@ class CarModel(BaseModel):
   def find_by_id(self, id):
     car = self.find("SELECT * FROM cars WHERE id = ?", (id,))
     return car
+  
+  def find_all_cars(self):
+    cars = self.find_all("SELECT * FROM cars")
+    return cars
 
   def find_all_by_manufacturer(self, manufacturer):
     cars = self.find_all("SELECT * FROM cars WHERE manufacturer = ?", (manufacturer,))
@@ -35,3 +39,11 @@ class CarModel(BaseModel):
   def search_cars_by_model(self, model_keyword):
     cars = self.find_all("SELECT * FROM cars WHERE model LIKE ?", ('%' + model_keyword + '%',))
     return cars
+
+  def find_all_available_cars(self):
+    available_cars = self.find_all("SELECT * FROM cars WHERE is_available == ?", (True,))
+    return available_cars
+
+  def find_all_rented_cars(self):
+    rented_cars = self.find_all("SELECT * FROM cars WHERE is_available == ?", (False,))
+    return rented_cars

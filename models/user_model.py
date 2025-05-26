@@ -18,11 +18,11 @@ class UserModel(BaseModel):
     user = self.find("SELECT * FROM users WHERE email = ?", (email,))
     return user
 
-  def find_all_by_admins(self):
+  def find_all_admins(self):
     admin_users = self.find_all("SELECT * FROM users WHERE is_admin == ?", (True,))
     return admin_users
 
-  def find_all_by_customers(self):
+  def find_all_customers(self):
     customer_users = self.find_all("SELECT * FROM users WHERE is_admin == ?", (False,))
     return customer_users
   
