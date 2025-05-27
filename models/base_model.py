@@ -20,13 +20,13 @@ class BaseModel:
     self.conn.commit()
     self.conn.close()
 
-  def find(self, query, params):
+  def find_entity(self, query, params):
     entity = self.cursor.execute(query, params).fetchone()
     self.conn.commit()
     self.conn.close()
     return entity
 
-  def find_all(self, query, params = None):
+  def find_all_entities(self, query, params = None):
     if params:
       entities = self.cursor.execute(query, params).fetchall()
     else:

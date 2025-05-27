@@ -17,15 +17,15 @@ class AdminCarMenu:
       choice = input("Select an option: ")
 
       if choice == '1':
-        print("Displaying all available cars")
-        cars = CarModel().find_all_cars()
+        print("Displaying all cars")
+        cars = CarModel().find_all()
         for car in cars:
           self.display_car(car)
       elif choice == '2':
-        print("Creating new car")
+        print("Creating car")
         car_form = CarForm()
         car_form.take_input()
-        CarModel().create_car(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period)
+        CarModel().create(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period)
         print("Car created successfully.")
       elif choice == '3':
         print("Updating car")
@@ -36,7 +36,7 @@ class AdminCarMenu:
             self.display_car(car)
             car_form = CarForm()
             car_form.take_input()
-            CarModel().update_car(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period, car_id)
+            CarModel().update(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period, car_id)
             print("Car updated successfully.")
             break
           else:
