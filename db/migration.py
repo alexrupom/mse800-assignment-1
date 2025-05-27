@@ -58,6 +58,7 @@ def create_car_rent_booking_table(cursor):
       finish_date TEXT NOT NULL,
       finish_branch_id INTEGER NOT NULL,
       admin_approver_user_id INTEGER,
+      branch_activity_id INTEGER,
       total_cost INTEGER NOT NULL
     )
   ''')

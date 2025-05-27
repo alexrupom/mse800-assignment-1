@@ -2,11 +2,11 @@ import sqlite3
 from models.base_model import BaseModel
 
 class CarRentBooking(BaseModel):
-  def create(self, customer_user_id, car_id, start_date, start_branch_id, finish_date, finish_branch_id, total_cost):
+  def create(self, customer_user_id, car_id, start_date, start_branch_id, finish_date, finish_branch_id, branch_activity_id, total_cost):
     try:
       self.create_entity(
-        "INSERT INTO car_rent_bookings (customer_user_id, car_id, start_date, start_branch_id, finish_date, finish_branch_id, total_cost) VALUES (?, ?, ?, ?, ?, ?, ?)",
-        (customer_user_id, car_id, start_date, start_branch_id, finish_date, finish_branch_id, total_cost)
+        "INSERT INTO car_rent_bookings (customer_user_id, car_id, start_date, start_branch_id, finish_date, finish_branch_id, branch_activity_id, total_cost) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (customer_user_id, car_id, start_date, start_branch_id, finish_date, finish_branch_id, branch_activity_id, total_cost)
       )
     except sqlite3.IntegrityError as e:
       print("Create failed:", e)

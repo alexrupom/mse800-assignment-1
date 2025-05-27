@@ -8,14 +8,14 @@ class CarRentBookingForm:
 
   def take_input(self):
     while True:
-      start_date = input(f"Enter start date (eg {datetime.now().strftime("%d-%m-%Y")}): ")
+      start_date = input(f"Enter start date (eg {(datetime.now() + timedelta(days=1)).strftime("%d-%m-%Y")}): ")
       formatted_start_date = self.is_valid_date(start_date)
       if formatted_start_date:
-        if formatted_start_date > datetime.now():
+        if formatted_start_date >= datetime.now():
           self.start_date = formatted_start_date
+          break
         else:
           print(f"Start date should be in future.")
-        break
       else:
         print("Start date cannot be blank. Please enter a valid date.")
 

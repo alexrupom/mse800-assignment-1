@@ -1,11 +1,12 @@
 from math import radians, sin, cos, sqrt, atan2
 
 class CalculateTotalCost:
-  def __init__(self, car, car_rent_booking_form, start_branch, finish_branch):
+  def __init__(self, car, car_rent_booking_form, start_branch, finish_branch, branch_activity = None):
     self.car = car
     self.car_rent_booking_form = car_rent_booking_form
     self.start_branch = start_branch
     self.finish_branch = finish_branch
+    self.branch_activity = branch_activity
 
   def calculate(self):
     distance_between_branches = self.calculate_haversine_distance()
@@ -14,10 +15,12 @@ class CalculateTotalCost:
     total_distance_cost = self.calculate_distance_cost(distance_between_branches)
     total_days_cost = self.calculate_days_cost(total_rent_days)
 
-    if total_distance_cost > total_days_cost:
-      return total_days_cost
+    total_rent_cost = total_distance_cost if total_distance_cost > total_days_cost else total_days_cost
+
+    if self.branch_activity:
+      return total_rent_cost + self.branch_activity['cost']
     else:
-      return total_distance_cost
+      return total_rent_cost
 
   def calculate_haversine_distance(self):
     radius = 6371.0

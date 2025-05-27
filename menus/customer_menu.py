@@ -4,6 +4,7 @@ from models.branch_model import BranchModel
 from models.car_rent_booking_model import CarRentBooking
 from forms.user_form import UserForm
 from forms.car_rent_booking_form import CarRentBookingForm
+from forms.car_rent_booking_branch_activities_form import CarRentBookingBranchActivities
 from services.calculate_total_cost import CalculateTotalCost
 
 class CustomerMenu:
@@ -57,8 +58,10 @@ class CustomerMenu:
               if car:
                 car_rent_booking_form = CarRentBookingForm(car)
                 car_rent_booking_form.take_input()
-                total_cost = CalculateTotalCost(car, car_rent_booking_form, start_branch, finish_branch).calculate()
-                CarRentBooking().create(self.current_user['id'], car_id, car_rent_booking_form.start_date.strftime("%d-%m-%Y"), start_branch_id, car_rent_booking_form.finish_date.strftime("%d-%m-%Y"), finish_branch_id, total_cost)
+                car_rent_booking_branch_activity_form = CarRentBookingBranchActivities(start_branch, finish_branch)
+                car_rent_booking_branch_activity_form.take_input()
+                total_cost = CalculateTotalCost(car, car_rent_booking_form, start_branch, finish_branch, car_rent_booking_branch_activity_form.branch_activity).calculate()
+                CarRentBooking().create(self.current_user['id'], car_id, car_rent_booking_form.start_date.strftime("%d-%m-%Y"), start_branch_id, car_rent_booking_form.finish_date.strftime("%d-%m-%Y"), finish_branch_id, car_rent_booking_branch_activity_form.branch_activity_id, total_cost)
                 print("Car is rented successfully. Please wait for admin approval")
                 break
               else:
@@ -85,4 +88,4 @@ class CustomerMenu:
     print(f"ID: {car['id']} | Manufacturer: {car['manufacturer']} | Model: {car['model']} | Year: {car['year']} | Mileage: {car['mileage']} | Minimum Rent Period: {car['minimum_rent_period']} | Maximum Rent Period: {car['maximum_rent_period']} | Cost Per KM (in NZD): {car['cost_per_km']} | Cost Per day (in NZD): {car['cost_per_day']} |  Available: {'Yes' if car['is_available'] == 1 else 'No'} | Branch: {branch['city']}")
   
   def display_branch(self, branch):
-    print(f"ID: {branch['id']} | City: {branch['city']} | Latitude: {branch['latitude']} | Longitude: {branch['longitude']}")
+    print(f"ID: {branch['id']} | City: {branch['city']}")
