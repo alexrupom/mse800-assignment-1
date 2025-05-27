@@ -20,7 +20,7 @@ class AdminMenu:
       print("7. Update User")
       print("8. Delete User")
       print("9. Branch Menu")
-      print("10. Car Menu")
+      print("10. Branch Activity Menu")
       print("11. Car Menu")
       print("0. Logout")
 

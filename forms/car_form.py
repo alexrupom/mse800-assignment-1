@@ -8,6 +8,7 @@ class CarForm:
     self.minimum_rent_period = ''
     self.maximum_rent_period = ''
     self.cost_per_km = ''
+    self.cost_per_day = ''
 
   def take_input(self):
     while True:
@@ -69,7 +70,7 @@ class CarForm:
           print("Minimum rent period is invalid. Please enter a valid maximum rent period (in days) which is more than minimum rent period.")
       except ValueError:
         print("Maximum rent period is invalid. Please enter a valid maximum rent period (in days).")
-    
+
     while True:
       try:
         cost_per_km = int(input("Enter cost per KM (in NZD): "))
@@ -80,6 +81,17 @@ class CarForm:
           print("Cost per KM is invalid. Please enter a valid cost per KM.")
       except ValueError:
         print("Cost per KM is invalid. Please enter a valid cost per KM.")
+
+    while True:
+      try:
+        cost_per_day = int(input("Enter cost per day (in NZD): "))
+        if self.is_integer_field_positive(cost_per_day):
+          self.cost_per_day = cost_per_day
+          break
+        else:
+          print("Cost per day is invalid. Please enter a valid cost per day.")
+      except ValueError:
+        print("Cost per day is invalid. Please enter a valid cost per day.")
 
   def is_string_field_valid(self, value):
     return bool(value.strip())

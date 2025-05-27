@@ -2,20 +2,20 @@ import sqlite3
 from models.base_model import BaseModel
 
 class CarModel(BaseModel):
-  def create(self, manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, cost_per_km, branch_id):
+  def create(self, manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, cost_per_km, cost_per_day, branch_id):
     try:
       self.create_entity(
-        "INSERT INTO cars (manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, cost_per_km, branch_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-        (manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, cost_per_km, branch_id)
+        "INSERT INTO cars (manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, cost_per_km, cost_per_day, branch_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, cost_per_km, cost_per_day, branch_id)
       )
     except sqlite3.IntegrityError as e:
       print("Create failed:", e)
 
-  def update(self, manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, cost_per_km, branch_id, id):
+  def update(self, manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, cost_per_km, cost_per_day, branch_id, id):
     try:
       self.update_entity(
-        "UPDATE cars SET manufacturer = ?, model = ?, year = ?, mileage = ?, minimum_rent_period = ?, maximum_rent_period = ?, cost_per_km = ?, branch_id = ? WHERE id = ?",
-        (manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, cost_per_km, branch_id, id)
+        "UPDATE cars SET manufacturer = ?, model = ?, year = ?, mileage = ?, minimum_rent_period = ?, maximum_rent_period = ?, cost_per_km = ?, cost_per_day = ?, branch_id = ? WHERE id = ?",
+        (manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, cost_per_km, cost_per_day, branch_id, id)
       )
     except sqlite3.IntegrityError as e:
       print("Update failed:", e)

@@ -68,7 +68,7 @@ class CustomerMenu:
   
   def display_car(self, car):
     branch = BranchModel().find_by_id(car['branch_id'])
-    print(f"ID: {car['id']} | Manufacturer: {car['manufacturer']} | Model: {car['model']} | Year: {car['year']} | Mileage: {car['mileage']} | Minimum Rent Period: {car['minimum_rent_period']} | Maximum Rent Period: {car['maximum_rent_period']} | Cost Per KM (in NZD): {car['cost_per_km']} |  Available: {'Yes' if car['is_available'] == 1 else 'No'} | Branch: {branch['city']}")
+    print(f"ID: {car['id']} | Manufacturer: {car['manufacturer']} | Model: {car['model']} | Year: {car['year']} | Mileage: {car['mileage']} | Minimum Rent Period: {car['minimum_rent_period']} | Maximum Rent Period: {car['maximum_rent_period']} | Cost Per KM (in NZD): {car['cost_per_km']} | Cost Per day (in NZD): {car['cost_per_day']} |  Available: {'Yes' if car['is_available'] == 1 else 'No'} | Branch: {branch['city']}")
   
   def display_branch(self, branch):
     print(f"ID: {branch['id']} | City: {branch['city']} | Latitude: {branch['latitude']} | Longitude: {branch['longitude']}")

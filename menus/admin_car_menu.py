@@ -34,7 +34,7 @@ class AdminCarMenu:
           branch_id = input("Select branch ID: ")
           branch = BranchModel().find_by_id(branch_id)
           if branch:
-            CarModel().create(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period, car_form.cost_per_km, branch_id)
+            CarModel().create(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period, car_form.cost_per_km, car_form.cost_per_day, branch_id)
             print("Car created successfully.")
             break
           else:
@@ -56,7 +56,7 @@ class AdminCarMenu:
               branch_id = input("Select branch ID: ")
               branch = BranchModel().find_by_id(branch_id)
               if branch:
-                CarModel().update(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period, car_form.cost_per_km, branch_id, car_id)
+                CarModel().update(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period, car_form.cost_per_km, car_form.cost_per_day, branch_id, car_id)
                 print("Car updated successfully.")
                 break
               else:
@@ -83,7 +83,7 @@ class AdminCarMenu:
     
   def display_car(self, car):
     branch = BranchModel().find_by_id(car['branch_id'])
-    print(f"ID: {car['id']} | Manufacturer: {car['manufacturer']} | Model: {car['model']} | Year: {car['year']} | Mileage: {car['mileage']} | Minimum Rent Period: {car['minimum_rent_period']} | Maximum Rent Period: {car['maximum_rent_period']} | Cost Per KM (in NZD): {car['cost_per_km']} |  Available: {'Yes' if car['is_available'] == 1 else 'No'} | Branch: {branch['city']}")
+    print(f"ID: {car['id']} | Manufacturer: {car['manufacturer']} | Model: {car['model']} | Year: {car['year']} | Mileage: {car['mileage']} | Minimum Rent Period: {car['minimum_rent_period']} | Maximum Rent Period: {car['maximum_rent_period']} | Cost Per KM (in NZD): {car['cost_per_km']} | Cost Per day (in NZD): {car['cost_per_day']} |  Available: {'Yes' if car['is_available'] == 1 else 'No'} | Branch: {branch['city']}")
 
   def display_branch(self, branch):
     print(f"ID: {branch['id']} | City: {branch['city']}")

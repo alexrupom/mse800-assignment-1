@@ -20,6 +20,7 @@ def create_car_table(cursor):
       minimum_rent_period INTEGER NOT NULL,
       maximum_rent_period INTEGER NOT NULL,
       cost_per_km INTEGER NOT NULL,
+      cost_per_day INTEGER NOT NULL,
       is_available BOOLEAN NOT NULL DEFAULT TRUE,
       branch_id INTEGER NOT NULL
     )
