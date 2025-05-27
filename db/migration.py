@@ -19,7 +19,8 @@ def create_car_table(cursor):
       mileage INTEGER NOT NULL,
       minimum_rent_period INTEGER NOT NULL,
       maximum_rent_period INTEGER NOT NULL,
-      is_available BOOLEAN NOT NULL DEFAULT TRUE
+      is_available BOOLEAN NOT NULL DEFAULT TRUE,
+      branch_id INTEGER NOT NULL
     )
   ''')
 

@@ -1,4 +1,5 @@
 from models.branch_model import BranchModel
+from models.car_model import CarModel
 from forms.branch_form import BranchForm
 
 class AdminBranchMenu:
@@ -47,9 +48,13 @@ class AdminBranchMenu:
           branch_id = int(input("Enter branch ID to delete: "))
           branch = BranchModel().find_by_id(branch_id)
           if branch:
-            self.display_branch(branch)
-            BranchModel().delete(branch_id)
-            print("Branch deleted successfully.")
+            cars = CarModel().find_all_by_branch_id(branch_id)
+            if any(cars):
+              print("Branch cannot be delete as it is being used.")
+            else:
+              self.display_branch(branch)
+              BranchModel().delete(branch_id)
+              print("Branch deleted successfully.")
             break
           else:
             print(f"Branch not found ID:{branch_id}")

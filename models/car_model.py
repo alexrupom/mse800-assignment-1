@@ -2,20 +2,20 @@ import sqlite3
 from models.base_model import BaseModel
 
 class CarModel(BaseModel):
-  def create(self, manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period):
+  def create(self, manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, branch_id):
     try:
       self.create_entity(
-        "INSERT INTO cars (manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period) VALUES (?, ?, ?, ?, ?, ?)",
-        (manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period)
+        "INSERT INTO cars (manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, branch_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, branch_id)
       )
     except sqlite3.IntegrityError as e:
       print("Create failed:", e)
 
-  def update(self, manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, id):
+  def update(self, manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, branch_id, id):
     try:
       self.update_entity(
-        "UPDATE cars SET manufacturer = ?, model = ?, year = ?, mileage = ?, minimum_rent_period = ?, maximum_rent_period = ? WHERE id = ?",
-        (manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, id)
+        "UPDATE cars SET manufacturer = ?, model = ?, year = ?, mileage = ?, minimum_rent_period = ?, maximum_rent_period = ?, branch_id = ? WHERE id = ?",
+        (manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, branch_id, id)
       )
     except sqlite3.IntegrityError as e:
       print("Update failed:", e)
@@ -48,4 +48,8 @@ class CarModel(BaseModel):
 
   def find_all_by_is_available(self, is_available):
     cars = self.find_all_entities("SELECT * FROM cars WHERE is_available == ?", (is_available,))
+    return cars
+
+  def find_all_by_branch_id(self, branch_id):
+    cars = self.find_all_entities("SELECT * FROM cars WHERE branch_id == ?", (branch_id,))
     return cars
