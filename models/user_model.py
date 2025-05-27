@@ -2,30 +2,44 @@ import sqlite3
 from models.base_model import BaseModel
 
 class UserModel(BaseModel):
-  def create_user(self, name, email, password, is_admin = False):
+  def create(self, name, email, password, is_admin = False):
     try:
       self.create_entity("INSERT INTO users (name, email, password, is_admin) VALUES (?, ?, ?, ?)", (name, email, password, is_admin))
     except sqlite3.IntegrityError as e:
       print("Insert failed:", e)
   
-  def update_user(self, name, email, password, id):
+  def update(self, name, email, password, id):
     try:
       self.update_entity("UPDATE users SET name = ?, email = ?, password = ? WHERE id = ?", (name, email, password, id))
     except sqlite3.IntegrityError as e:
       print("Create failed:", e)
+  
+  def delete(self, id):
+    try:
+      self.delete_entity("DELETE FROM users WHERE id = ?",(id,))
+    except sqlite3.IntegrityError as e:
+      print("Update failed:", e)
 
-  def find_by_email(self, email):
-    user = self.find("SELECT * FROM users WHERE email = ?", (email,))
+  def find_by_id(self, id):
+    user = self.find_entity("SELECT * FROM users WHERE id = ?", (id,))
     return user
 
-  def find_all_admins(self):
-    admin_users = self.find_all("SELECT * FROM users WHERE is_admin == ?", (True,))
-    return admin_users
+  def find_by_email(self, email):
+    user = self.find_entity("SELECT * FROM users WHERE email = ?", (email,))
+    return user
 
-  def find_all_customers(self):
-    customer_users = self.find_all("SELECT * FROM users WHERE is_admin == ?", (False,))
-    return customer_users
+  def find_all(self):
+    users = self.find_all_entities("SELECT * FROM users")
+    return users
+
+  def find_all_by_is_admin(self, is_admin):
+    users = self.find_all_entities("SELECT * FROM users WHERE is_admin == ?", (is_admin,))
+    return users
   
-  def search_users_by_name(self, name):
-    users = self.find_all("SELECT * FROM users WHERE name LIKE ?", ('%' + name + '%',))
+  def find_all_by_name(self, name):
+    users = self.find_all_entities("SELECT * FROM users WHERE name LIKE ?", ('%' + name + '%',))
+    return users
+  
+  def find_all_by_email(self, email):
+    users = self.find_all_entities("SELECT * FROM users WHERE email LIKE ?", ('%' + email + '%',))
     return users

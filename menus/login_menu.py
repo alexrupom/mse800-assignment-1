@@ -20,15 +20,24 @@ class LoginMenu:
         if current_user:
           if current_user["is_admin"] == True:
             print(f"Login successful! Welcome Admin, {current_user['name']}.")
-            AdminMenu(current_user).load()
+            try:
+              AdminMenu(current_user).load()
+            except Exception as e:
+              print(f"\nAn error occurred: {e}")
+              AdminMenu(current_user).load()
           else:
             print(f"Login successful! Welcome Customer, {current_user['name']}.")
-            CustomerMenu(current_user).load()
+            try:
+              CustomerMenu(current_user).load()
+            except Exception as e:
+              print(f"\nAn error occurred: {e}")
+              CustomerMenu(current_user).load()
       elif choice == "2":
         user_form = UserForm()
         user_form.take_input()
-        UserModel().create_user(user_form.name, user_form.email_address, user_form.password)
+        UserModel().create(user_form.name, user_form.email_address, user_form.password)
         current_user = Authentication(user_form.email_address, user_form.password).login_user()
+        print(f"\nWelcome Customer, {current_user['name']}.")
         CustomerMenu(current_user).load()
       elif choice == "0":
         print("Goodbye!")

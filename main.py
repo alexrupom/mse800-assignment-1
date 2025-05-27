@@ -8,7 +8,7 @@ def main_menu():
     create_default()
     LoginMenu.load()
   except Exception as e:
-    print(f"An error occurred: {e}")
+    print(f"\nAn error occurred: {e}")
     LoginMenu.load()
 
 if __name__ == "__main__":

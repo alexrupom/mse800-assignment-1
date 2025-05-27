@@ -8,7 +8,7 @@ class UserForm:
 
   def take_input(self):
     while True:
-      name = input("Enter your name: ")
+      name = input("Enter name: ")
       if self.is_field_valid(name):
           self.name = name.strip()
           break
@@ -24,7 +24,7 @@ class UserForm:
         print("Invalid email format. Please try again.")
 
     while True:
-      password = input("Enter your password: ")
+      password = input("Enter password: ")
       if self.is_field_valid(password):
           self.password = password.strip()
           break
