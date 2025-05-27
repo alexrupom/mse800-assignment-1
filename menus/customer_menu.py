@@ -1,4 +1,6 @@
 from models.user_model import UserModel
+from models.car_model import CarModel
+from models.branch_model import BranchModel
 from forms.user_form import UserForm
 
 class CustomerMenu:
@@ -10,6 +12,8 @@ class CustomerMenu:
       print("\n==== Customer Menu ====")
       print("1. View Profile")
       print("2. Update Profile")
+      print("3. View Available Cars")
+      print("4. Rent A Car")
       print("0. Logout")
 
       choice = input("Select an option: ")
@@ -24,6 +28,35 @@ class CustomerMenu:
         user_form.take_input()
         UserModel().update(user_form.name, user_form.email_address, user_form.password, self.current_user['id'])
         print("Updated successfully.")
+      elif choice == '3':
+        print("Displaying all available cars")
+        cars = CarModel().find_all_by_is_available(True)
+        for car in cars:
+          self.display_car(car)
+      elif choice == '4':
+        print("\nDisplaying all branches")
+        branches = BranchModel().find_all()
+        for branch in branches:
+          self.display_branch(branch)
+        while True:
+          branch_id = input("Select ID of branch from which you would like to rent: ")
+          branch = BranchModel().find_by_id(branch_id)
+          if branch:
+            print(f"\nDisplaying all available cars in branch: {branch['city']}")
+            cars = CarModel().find_all_by_branch_id_and_is_available(branch_id, True)
+            for car in cars:
+              self.display_car(car)
+            while True:
+              car_id = input("Select ID of car that you would like to rent: ")
+              car = CarModel().find_for_rent(car_id, branch_id)
+              if car:
+                print('Take renting details')
+                break
+              else:
+                print(f"Car is not found ID:{car_id}")
+            break
+          else:
+            print(f"Branch is not found ID:{branch_id}")
       elif choice == '0':
         print("Logging out")
         break
@@ -32,3 +65,10 @@ class CustomerMenu:
 
   def display_user(self):
     print(f"ID: {self.current_user['id']} | Name: {self.current_user['name']} | Email: {self.current_user['email']}")
+  
+  def display_car(self, car):
+    branch = BranchModel().find_by_id(car['branch_id'])
+    print(f"ID: {car['id']} | Manufacturer: {car['manufacturer']} | Model: {car['model']} | Year: {car['year']} | Mileage: {car['mileage']} | Minimum Rent Period: {car['minimum_rent_period']} | Maximum Rent Period: {car['maximum_rent_period']} | Cost Per KM (in NZD): {car['cost_per_km']} |  Available: {'Yes' if car['is_available'] == 1 else 'No'} | Branch: {branch['city']}")
+  
+  def display_branch(self, branch):
+    print(f"ID: {branch['id']} | City: {branch['city']} | Latitude: {branch['latitude']} | Longitude: {branch['longitude']}")

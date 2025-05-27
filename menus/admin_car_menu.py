@@ -30,9 +30,15 @@ class AdminCarMenu:
         print("\nDisplaying all branches")
         for branch in branches:
           self.display_branch(branch)
-        branch_id = input("Select branch ID: ")
-        CarModel().create(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period, car_form.cost_per_km, branch_id)
-        print("Car created successfully.")
+        while True:
+          branch_id = input("Select branch ID: ")
+          branch = BranchModel().find_by_id(branch_id)
+          if branch:
+            CarModel().create(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period, car_form.cost_per_km, branch_id)
+            print("Car created successfully.")
+            break
+          else:
+            print(f"Branch is not found ID:{branch_id}")
       elif choice == '3':
         print("Updating car")
         while True:
@@ -46,9 +52,15 @@ class AdminCarMenu:
             branches = BranchModel().find_all()
             for branch in branches:
               self.display_branch(branch)
-            branch_id = input("Select branch ID: ")
-            CarModel().update(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period, car_form.cost_per_km, branch_id, car_id)
-            print("Car updated successfully.")
+            while True:
+              branch_id = input("Select branch ID: ")
+              branch = BranchModel().find_by_id(branch_id)
+              if branch:
+                CarModel().update(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period, car_form.cost_per_km, branch_id, car_id)
+                print("Car updated successfully.")
+                break
+              else:
+                print(f"Branch is not found ID:{branch_id}")
             break
           else:
             print(f"Car not found ID:{car_id}")

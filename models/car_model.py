@@ -53,3 +53,11 @@ class CarModel(BaseModel):
   def find_all_by_branch_id(self, branch_id):
     cars = self.find_all_entities("SELECT * FROM cars WHERE branch_id == ?", (branch_id,))
     return cars
+
+  def find_all_by_branch_id_and_is_available(self, branch_id, is_available):
+    cars = self.find_all_entities("SELECT * FROM cars WHERE branch_id == ? AND is_available = ?", (branch_id, is_available))
+    return cars
+  
+  def find_for_rent(self, id, branch_id):
+    car = self.find_entity("SELECT * FROM cars WHERE id = ? AND branch_id = ? AND is_available = TRUE", (id, branch_id))
+    return car

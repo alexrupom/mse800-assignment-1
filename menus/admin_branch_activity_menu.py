@@ -30,9 +30,16 @@ class AdminBranchActivityMenu:
         print("\nDisplaying all branches")
         for branch in branches:
           self.display_branch(branch)
-        branch_id = input("Select branch ID: ")
-        BranchActivityModel().create(branch_activity_form.name, branch_activity_form.description, branch_activity_form.cost, branch_id)
-        print("Branch Activity created successfully.")
+        while True:
+          branch_id = input("Select branch ID: ")
+          branch = BranchModel().find_by_id(branch_id)
+          if branch:
+            BranchActivityModel().create(branch_activity_form.name, branch_activity_form.description, branch_activity_form.cost, branch_id)
+            print("Branch Activity created successfully.")
+            break
+          else:
+            print(f"Branch is not found ID:{branch_id}")
+
       elif choice == '3':
         print("Updating branch activity")
         while True:
@@ -46,9 +53,15 @@ class AdminBranchActivityMenu:
             print("\nDisplaying all branches")
             for branch in branches:
               self.display_branch(branch)
-            branch_id = input("Select branch ID: ")
-            BranchActivityModel().update(branch_activity_form.name, branch_activity_form.description, branch_activity_form.cost, branch_id, branch_activity_id)
-            print("Branch Activity updated successfully.")
+            while True:
+              branch_id = input("Select branch ID: ")
+              branch = BranchModel().find_by_id(branch_id)
+              if branch:
+                BranchActivityModel().update(branch_activity_form.name, branch_activity_form.description, branch_activity_form.cost, branch_id, branch_activity_id)
+                print("Branch Activity updated successfully.")
+                break
+              else:
+                print(f"Branch is not found ID:{branch_id}")
             break
           else:
             print(f"Branch Activity not found ID:{branch_activity_id}")

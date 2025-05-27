@@ -1,5 +1,6 @@
 from models.branch_model import BranchModel
 from models.car_model import CarModel
+from models.branch_activity_model import BranchActivityModel
 from forms.branch_form import BranchForm
 
 class AdminBranchMenu:
@@ -49,7 +50,8 @@ class AdminBranchMenu:
           branch = BranchModel().find_by_id(branch_id)
           if branch:
             cars = CarModel().find_all_by_branch_id(branch_id)
-            if any(cars):
+            branch_activities = BranchActivityModel().find_all_by_branch_id(branch_id)
+            if any(cars) and any(branch_activities):
               print("Branch cannot be delete as it is being used.")
             else:
               self.display_branch(branch)
