@@ -61,11 +61,11 @@ class CarForm:
     while True:
       try:
         maximum_rent_period = int(input("Enter your maximum rent period (in days): "))
-        if self.is_integer_field_positive(maximum_rent_period):
+        if self.is_integer_field_positive(maximum_rent_period) and maximum_rent_period > self.minimum_rent_period:
           self.maximum_rent_period = maximum_rent_period
           break
         else:
-          print("Minimum rent period is invalid. Please enter a valid maximum rent period (in days).")
+          print("Minimum rent period is invalid. Please enter a valid maximum rent period (in days) which is more than minimum rent period.")
       except ValueError:
         print("Maximum rent period is invalid. Please enter a valid maximum rent period (in days).")
 

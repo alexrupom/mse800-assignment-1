@@ -20,14 +20,43 @@ class AdminCarMenu:
         print("Displaying all available cars")
         cars = CarModel().find_all_cars()
         for car in cars:
-          print(f"ID: {car['id']} | Manufacturer: {car['manufacturer']} | Model: {car['model']} | Year: {car['year']} | Mileage: {car['mileage']} | Minimum Rent Period: {car['minimum_rent_period']} | Maximum Rent Period: {car['maximum_rent_period']} | Available: {'Yes' if car['is_available'] == 1 else 'No'}")
+          self.display_car(car)
       elif choice == '2':
         print("Creating new car")
         car_form = CarForm()
         car_form.take_input()
         CarModel().create_car(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period)
         print("Car created successfully.")
+      elif choice == '3':
+        print("Updating car")
+        while True:
+          car_id = int(input("Enter car ID to update: "))
+          car = CarModel().find_by_id(car_id)
+          if car:
+            self.display_car(car)
+            car_form = CarForm()
+            car_form.take_input()
+            CarModel().update_car(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period, car_id)
+            print("Car updated successfully.")
+            break
+          else:
+            print(f"Car not found ID:{car_id}")
+      elif choice == '4':
+        print("Deleting car")
+        while True:
+          car_id = int(input("Enter car ID to delete: "))
+          car = CarModel().find_by_id(car_id)
+          if car:
+            self.display_car(car)
+            CarModel().delete_car(car_id)
+            print("Car deleted successfully.")
+            break
+          else:
+            print(f"Car not found ID:{car_id}")
       elif choice == '0':
         break
       else:
         print("Invalid choice. Try again.")
+    
+  def display_car(self, car):
+    print(f"ID: {car['id']} | Manufacturer: {car['manufacturer']} | Model: {car['model']} | Year: {car['year']} | Mileage: {car['mileage']} | Minimum Rent Period: {car['minimum_rent_period']} | Maximum Rent Period: {car['maximum_rent_period']} | Available: {'Yes' if car['is_available'] == 1 else 'No'}")

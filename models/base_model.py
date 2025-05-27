@@ -15,6 +15,11 @@ class BaseModel:
     self.conn.commit()
     self.conn.close()
 
+  def delete_entity(self, query, params):
+    self.cursor.execute(query, params)
+    self.conn.commit()
+    self.conn.close()
+
   def find(self, query, params):
     entity = self.cursor.execute(query, params).fetchone()
     self.conn.commit()

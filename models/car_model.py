@@ -9,7 +9,7 @@ class CarModel(BaseModel):
         (manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period)
       )
     except sqlite3.IntegrityError as e:
-      print("Insert failed:", e)
+      print("Create failed:", e)
 
   def update_car(self, manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, id):
     try:
@@ -17,6 +17,12 @@ class CarModel(BaseModel):
         "UPDATE cars SET manufacturer = ?, model = ?, year = ?, mileage = ?, minimum_rent_period = ?, maximum_rent_period = ? WHERE id = ?",
         (manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, id)
       )
+    except sqlite3.IntegrityError as e:
+      print("Update failed:", e)
+  
+  def delete_car(self, id):
+    try:
+      self.delete_entity("DELETE FROM cars WHERE id = ?",(id,))
     except sqlite3.IntegrityError as e:
       print("Update failed:", e)
 

@@ -12,7 +12,7 @@ class UserModel(BaseModel):
     try:
       self.update_entity("UPDATE users SET name = ?, email = ?, password = ? WHERE id = ?", (name, email, password, id))
     except sqlite3.IntegrityError as e:
-      print("Insert failed:", e)
+      print("Create failed:", e)
 
   def find_by_email(self, email):
     user = self.find("SELECT * FROM users WHERE email = ?", (email,))
