@@ -20,7 +20,7 @@ class AdminMenu:
       print("9. Car Menu")
       print("0. Logout")
 
-      choice = input("Select an option: ")
+      choice = input("Select an option (0-9): ")
 
       if choice == '1':
         print("Displaying your profile")

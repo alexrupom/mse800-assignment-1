@@ -17,7 +17,7 @@ class AdminCarMenu:
       choice = input("Select an option: ")
 
       if choice == '1':
-        print("Displaying all available cars")
+        print("Displaying all cars")
         cars = CarModel().find_all()
         for car in cars:
           self.display_car(car)
