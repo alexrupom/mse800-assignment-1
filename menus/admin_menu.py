@@ -1,6 +1,7 @@
 from models.user_model import UserModel
 from forms.user_form import UserForm
 from menus.admin_car_menu import AdminCarMenu
+from menus.admin_branch_menu import AdminBranchMenu
 
 class AdminMenu:
   def __init__(self, current_user):
@@ -17,7 +18,8 @@ class AdminMenu:
       print("6. Create User")
       print("7. Update User")
       print("8. Delete User")
-      print("9. Car Menu")
+      print("9. Branch Menu")
+      print("10. Car Menu")
       print("0. Logout")
 
       choice = input("Select an option (0-9): ")
@@ -86,7 +88,12 @@ class AdminMenu:
           else:
             print(f"User not found ID:{user_id}")
       elif choice == '9':
-        AdminCarMenu(self.current_user).load()
+        try:
+          AdminBranchMenu(self.current_user).load()
+        except Exception as e:
+          print(f"\nAn error occurred: {e}")
+          AdminBranchMenu(self.current_user).load()
+      elif choice == '10':
         try:
           AdminCarMenu(self.current_user).load()
         except Exception as e:

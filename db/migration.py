@@ -22,3 +22,13 @@ def create_car_table(cursor):
       is_available BOOLEAN NOT NULL DEFAULT TRUE
     )
   ''')
+
+def create_branch_table(cursor):
+  cursor.execute('''
+    CREATE TABLE IF NOT EXISTS branches (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      city TEXT NOT NULL,
+      latitude INTEGER NOT NULL,
+      longitude INTEGER NOT NULL
+    )
+  ''')

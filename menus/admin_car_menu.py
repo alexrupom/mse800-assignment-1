@@ -9,7 +9,7 @@ class AdminCarMenu:
     while True:
       print("\n==== Admin Car Menu ====")
       print("1. View All Cars")
-      print("2. Create new Car")
+      print("2. Create Car")
       print("3. Update Car")
       print("4. Delete Car")
       print("0. Back to Admin Menu")
@@ -48,7 +48,7 @@ class AdminCarMenu:
           car = CarModel().find_by_id(car_id)
           if car:
             self.display_car(car)
-            CarModel().delete_car(car_id)
+            CarModel().delete(car_id)
             print("Car deleted successfully.")
             break
           else:
