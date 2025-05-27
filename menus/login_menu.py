@@ -27,11 +27,12 @@ class LoginMenu:
               AdminMenu(current_user).load()
           else:
             print(f"Login successful! Welcome Customer, {current_user['name']}.")
-            try:
-              CustomerMenu(current_user).load()
-            except Exception as e:
-              print(f"\nAn error occurred: {e}")
-              CustomerMenu(current_user).load()
+            CustomerMenu(current_user).load()
+            # try:
+            #   CustomerMenu(current_user).load()
+            # except Exception as e:
+            #   print(f"\nAn error occurred: {e}")
+            #   CustomerMenu(current_user).load()
       elif choice == "2":
         user_form = UserForm()
         user_form.take_input()

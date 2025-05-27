@@ -34,18 +34,6 @@ class CarModel(BaseModel):
     cars = self.find_all_entities("SELECT * FROM cars")
     return cars
 
-  def find_all_by_manufacturer(self, manufacturer):
-    cars = self.find_all_entities("SELECT * FROM cars WHERE manufacturer = ?", (manufacturer,))
-    return cars
-
-  def find_all_by_model(self, model_keyword):
-    cars = self.find_all_entities("SELECT * FROM cars WHERE model LIKE ?", ('%' + model_keyword + '%',))
-    return cars
-
-  def find_all_by_year(self, year):
-    cars = self.find_all_entities("SELECT * FROM cars WHERE year = ?", (year,))
-    return cars
-
   def find_all_by_is_available(self, is_available):
     cars = self.find_all_entities("SELECT * FROM cars WHERE is_available == ?", (is_available,))
     return cars
