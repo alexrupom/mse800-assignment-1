@@ -37,3 +37,7 @@ class BranchActivityModel(BaseModel):
   def find_all_by_branch_id(self, branch_id):
     branch_activities = self.find_all_entities("SELECT * FROM branch_activities WHERE branch_id = ?", (branch_id,))
     return branch_activities
+
+  def find_all_by_branch_ids(self, start_branch_id, finish_branch_id):
+    branch_activities = self.find_all_entities("SELECT * FROM branch_activities WHERE branch_id IN (?, ?)", (start_branch_id, finish_branch_id,))
+    return branch_activities

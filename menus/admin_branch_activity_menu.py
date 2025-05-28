@@ -1,5 +1,6 @@
 from models.branch_activity_model import BranchActivityModel
 from models.branch_model import BranchModel
+from models.car_rent_booking_model import CarRentBooking
 from forms.branch_activity_form import BranchActivityForm
 
 class AdminBranchActivityMenu:
@@ -30,9 +31,16 @@ class AdminBranchActivityMenu:
         print("\nDisplaying all branches")
         for branch in branches:
           self.display_branch(branch)
-        branch_id = input("Select branch ID: ")
-        BranchActivityModel().create(branch_activity_form.name, branch_activity_form.description, branch_activity_form.cost, branch_id)
-        print("Branch Activity created successfully.")
+        while True:
+          branch_id = int(input("Select branch ID: "))
+          branch = BranchModel().find_by_id(branch_id)
+          if branch:
+            BranchActivityModel().create(branch_activity_form.name, branch_activity_form.description, branch_activity_form.cost, branch_id)
+            print("Branch Activity created successfully.")
+            break
+          else:
+            print(f"Branch is not found ID:{branch_id}")
+
       elif choice == '3':
         print("Updating branch activity")
         while True:
@@ -46,9 +54,15 @@ class AdminBranchActivityMenu:
             print("\nDisplaying all branches")
             for branch in branches:
               self.display_branch(branch)
-            branch_id = input("Select branch ID: ")
-            BranchActivityModel().update(branch_activity_form.name, branch_activity_form.description, branch_activity_form.cost, branch_id, branch_activity_id)
-            print("Branch Activity updated successfully.")
+            while True:
+              branch_id = int(input("Select branch ID: "))
+              branch = BranchModel().find_by_id(branch_id)
+              if branch:
+                BranchActivityModel().update(branch_activity_form.name, branch_activity_form.description, branch_activity_form.cost, branch_id, branch_activity_id)
+                print("Branch Activity updated successfully.")
+                break
+              else:
+                print(f"Branch is not found ID:{branch_id}")
             break
           else:
             print(f"Branch Activity not found ID:{branch_activity_id}")
@@ -58,9 +72,13 @@ class AdminBranchActivityMenu:
           branch_activity_id = int(input("Enter branch ID to delete: "))
           branch_activity = BranchActivityModel().find_by_id(branch_activity_id)
           if branch_activity:
-            self.display_branch_activity(branch_activity)
-            BranchActivityModel().delete(branch_activity_id)
-            print("Branch Activity deleted successfully.")
+            bookings = CarRentBooking().find_all_by_branch_activity_id(branch_activity_id)
+            if any(bookings):
+              print("Branch Activity cannot be delete as it is being used.")
+            else:
+              self.display_branch_activity(branch_activity)
+              BranchActivityModel().delete(branch_activity_id)
+              print("Branch Activity deleted successfully.")
             break
           else:
             print(f"Branch Activity not found ID:{branch_activity_id}")
