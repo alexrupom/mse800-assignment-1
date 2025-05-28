@@ -8,6 +8,7 @@ from forms.car_rent_booking_branch_activities_form import CarRentBookingBranchAc
 from services.calculate_total_cost import CalculateTotalCost
 
 class CustomerMenu:
+  # CLI for customer to manage own profile and view and rent a car.
   def __init__(self, current_user):
     self.current_user = current_user
 

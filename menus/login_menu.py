@@ -5,6 +5,7 @@ from menus.customer_menu import CustomerMenu
 from forms.user_form import UserForm
 
 class LoginMenu:
+  # CLI for both admin and customer to login. New customer can also register.
   def load():
     while True:
       print("\n==== Car Rental System ====")

@@ -2,6 +2,7 @@ import sqlite3
 from models.base_model import BaseModel
 
 class BranchModel(BaseModel):
+  # Contains methods to handle branch table's CRUD and queries
   def create(self, city, latitude, longitude):
     try:
       self.create_entity(

@@ -2,6 +2,7 @@ import sqlite3
 from models.base_model import BaseModel
 
 class BranchActivityModel(BaseModel):
+  # Contains methods to handle branch activity table's CRUD and queries
   def create(self, name, description, cost, branch_id):
     try:
       self.create_entity(

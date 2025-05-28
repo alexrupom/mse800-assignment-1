@@ -6,6 +6,7 @@ from menus.admin_branch_menu import AdminBranchMenu
 from menus.admin_branch_activity_menu import AdminBranchActivityMenu
 
 class AdminMenu:
+  # CLI for admin to manage users and have access to branch activity menu, branches menu and car menu.
   def __init__(self, current_user):
     self.current_user = current_user
 

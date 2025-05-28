@@ -2,6 +2,7 @@ from models.user_model import UserModel
 
 
 class Authentication:
+  # Handles authentication for login
   def __init__(self, user_email, user_password):
     self.user_email = user_email
     self.user_password = user_password

@@ -4,6 +4,7 @@ from models.car_rent_booking_model import CarRentBooking
 from forms.car_form import CarForm
 
 class AdminCarMenu:
+  # CLI for admin to manage cars. 
   def __init__(self, current_user):
     self.current_user = current_user
 

@@ -1,6 +1,9 @@
+from forms.base_form import BaseForm
 from datetime import datetime, timedelta
 
-class CarRentBookingForm:
+class CarRentBookingForm(BaseForm):
+  # Collects user input for a car rent booking start and finish date. 
+  # It also checks if the start and finish date matches with car minimum rent period and maximum rent period.
   def __init__(self, car):
     self.car = car
     self.start_date = ''
@@ -32,10 +35,3 @@ class CarRentBookingForm:
           print(f"Finish date should be between {minimum_finish_date.strftime("%d-%m-%Y")} and {maximum_finish_date.strftime("%d-%m-%Y")}")
       else:
         print("Finish date cannot be blank. Please enter a valid date.")
-
-  def is_valid_date(self, value):
-    date_format = "%d-%m-%Y"
-    try:
-      return datetime.strptime(value, date_format)
-    except ValueError:
-      return False

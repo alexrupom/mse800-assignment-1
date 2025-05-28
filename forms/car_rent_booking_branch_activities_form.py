@@ -1,12 +1,15 @@
+from forms.base_form import BaseForm
 from models.branch_activity_model import BranchActivityModel
 from models.branch_model import BranchModel
 
-class CarRentBookingBranchActivities:
+class CarRentBookingBranchActivities(BaseForm):
+  # Collects user input for a car rent booking branch activity
   def __init__(self, start_branch, finish_branch):
     self.start_branch = start_branch
     self.finish_branch = finish_branch
     self.branch_activity = None
     self.branch_activity_id = None
+  
   def take_input(self):
     while True:
       print("1. Yes")

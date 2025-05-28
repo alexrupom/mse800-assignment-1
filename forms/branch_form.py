@@ -1,4 +1,7 @@
-class BranchForm:
+from forms.base_form import BaseForm
+
+class BranchForm(BaseForm):
+  # Collects user input for a branch.
   def __init__(self):
     self.city = ''
     self.latitude = ''
@@ -28,6 +31,3 @@ class BranchForm:
         break
       except ValueError:
         print(f"Longitude cannot be blank. Please enter a valid longitude.")
-
-  def is_field_valid(self, value):
-    return bool(value.strip())

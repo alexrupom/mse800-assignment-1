@@ -1,6 +1,6 @@
-import re
-
-class UserForm:
+from forms.base_form import BaseForm
+class UserForm(BaseForm):
+  # Collects user input for a customer and admin.
   def __init__(self):
     self.name = ''
     self.email_address = ''
@@ -30,10 +30,3 @@ class UserForm:
           break
       else:
           print("Password cannot be blank. Please enter a valid password.")
-
-  def is_email_valid(self, email):
-    pattern = r'^[\w\.-]+@[\w\.-]+\.\w+$'
-    return re.match(pattern, email) is not None
-
-  def is_field_valid(self, value):
-    return bool(value.strip())

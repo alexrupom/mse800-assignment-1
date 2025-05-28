@@ -1,5 +1,7 @@
+from forms.base_form import BaseForm
 from datetime import datetime
-class CarForm:
+class CarForm(BaseForm):
+  # Collects user input for a car.
   def __init__(self):
     self.manufacturer = ''
     self.model = ''
@@ -92,9 +94,3 @@ class CarForm:
           print("Cost per day is invalid. Please enter a valid cost per day.")
       except ValueError:
         print("Cost per day is invalid. Please enter a valid cost per day.")
-
-  def is_string_field_valid(self, value):
-    return bool(value.strip())
-
-  def is_integer_field_positive(self, value):
-    return value > 0

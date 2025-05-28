@@ -1,8 +1,11 @@
-class BranchActivityForm:
+from forms.base_form import BaseForm
+
+class BranchActivityForm(BaseForm):
+  # Collects user input for a branch activity.
   def __init__(self):
     self.name = ''
     self.description = ''
-    self.cost = ''
+    self.cost = 0
 
   def take_input(self):
     while True:
@@ -31,9 +34,3 @@ class BranchActivityForm:
           print("Cost is invalid. Please enter a valid cost.")
       except ValueError:
         print("Cost is invalid. Please enter a valid cost.")
-
-  def is_field_valid(self, value):
-    return bool(value.strip())
-
-  def is_integer_field_positive(self, value):
-    return value > 0

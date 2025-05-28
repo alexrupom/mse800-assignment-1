@@ -1,6 +1,7 @@
 from math import radians, sin, cos, sqrt, atan2
 
 class CalculateTotalCost:
+  # Calculates the price for renting a car.
   def __init__(self, car, car_rent_booking_form, start_branch, finish_branch, branch_activity = None):
     self.car = car
     self.car_rent_booking_form = car_rent_booking_form
