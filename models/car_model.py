@@ -49,3 +49,12 @@ class CarModel(BaseModel):
   def find_for_rent(self, id, branch_id):
     car = self.find_entity("SELECT * FROM cars WHERE id = ? AND branch_id = ? AND is_available = TRUE", (id, branch_id))
     return car
+  
+  def update_available(self, available , id):
+    try:
+      self.update_entity(
+        "UPDATE cars SET is_available = ? WHERE id = ?",
+        (available, id)
+      )
+    except sqlite3.IntegrityError as e:
+      print("Update failed:", e)

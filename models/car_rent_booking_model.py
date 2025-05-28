@@ -11,20 +11,11 @@ class CarRentBooking(BaseModel):
     except sqlite3.IntegrityError as e:
       print("Create failed:", e)
   
-  def update_paid(self, paid, id):
+  def update_approved(self, approved, id):
     try:
       self.update_entity(
-        "UPDATE car_rent_bookings SET paid = ? WHERE id = ?",
-        (paid, id)
-      )
-    except sqlite3.IntegrityError as e:
-      print("Update failed:", e)
-  
-  def update_admin_approver_user_id(self, admin_approver_user_id, id):
-    try:
-      self.update_entity(
-        "UPDATE car_rent_bookings SET admin_approver_user_id = ? WHERE id = ?",
-        (admin_approver_user_id, id)
+        "UPDATE car_rent_bookings SET is_approved = ? WHERE id = ?",
+        (approved, id)
       )
     except sqlite3.IntegrityError as e:
       print("Update failed:", e)

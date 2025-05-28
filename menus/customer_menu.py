@@ -18,6 +18,7 @@ class CustomerMenu:
       print("2. Update Profile")
       print("3. View Available Cars")
       print("4. Rent A Car")
+      print("5. View Rent bookings")
       print("0. Logout")
 
       choice = input("Select an option: ")
@@ -50,22 +51,26 @@ class CustomerMenu:
           if start_branch and finish_branch:
             print(f"\nDisplaying all available cars in branch: {start_branch['city']}")
             cars = CarModel().find_all_by_branch_id_and_is_available(start_branch_id, True)
-            for car in cars:
-              self.display_car(car)
-            while True:
-              car_id = input("Select ID of car that you would like to rent: ")
-              car = CarModel().find_for_rent(car_id, start_branch_id)
-              if car:
-                car_rent_booking_form = CarRentBookingForm(car)
-                car_rent_booking_form.take_input()
-                car_rent_booking_branch_activity_form = CarRentBookingBranchActivities(start_branch, finish_branch)
-                car_rent_booking_branch_activity_form.take_input()
-                total_cost = CalculateTotalCost(car, car_rent_booking_form, start_branch, finish_branch, car_rent_booking_branch_activity_form.branch_activity).calculate()
-                CarRentBooking().create(self.current_user['id'], car_id, car_rent_booking_form.start_date.strftime("%d-%m-%Y"), start_branch_id, car_rent_booking_form.finish_date.strftime("%d-%m-%Y"), finish_branch_id, car_rent_booking_branch_activity_form.branch_activity_id, total_cost)
-                print("Car is rented successfully. Please wait for admin approval")
-                break
-              else:
-                print(f"Car is not found ID: {car_id}")
+            if any(cars):
+              for car in cars:
+                self.display_car(car)
+              while True:
+                car_id = input("Select ID of car that you would like to rent: ")
+                car = CarModel().find_for_rent(car_id, start_branch_id)
+                if car:
+                  car_rent_booking_form = CarRentBookingForm(car)
+                  car_rent_booking_form.take_input()
+                  car_rent_booking_branch_activity_form = CarRentBookingBranchActivities(start_branch, finish_branch)
+                  car_rent_booking_branch_activity_form.take_input()
+                  total_cost = CalculateTotalCost(car, car_rent_booking_form, start_branch, finish_branch, car_rent_booking_branch_activity_form.branch_activity).calculate()
+                  CarRentBooking().create(self.current_user['id'], car_id, car_rent_booking_form.start_date.strftime("%d-%m-%Y"), start_branch_id, car_rent_booking_form.finish_date.strftime("%d-%m-%Y"), finish_branch_id, car_rent_booking_branch_activity_form.branch_activity_id, total_cost)
+                  CarModel().update_available(False, car['id'])
+                  print("Car is rented successfully. Please wait for admin approval")
+                  break
+                else:
+                  print(f"Car is not found ID: {car_id}")
+            else:
+              print("Sorry no cars are currently available")
             break
           else:
             if start_branch:
@@ -74,6 +79,10 @@ class CustomerMenu:
               print(f"Branch is not found ID: {start_branch_id}")
             else:
               print(f"Branch is not found IDs: {start_branch_id} and {finish_branch_id}")
+      elif choice == '5':
+        bookings = CarRentBooking().find_all_by_customer_user_id(self.current_user['id'])
+        for booking in bookings:
+          self.display_car_rent_booking(booking)
       elif choice == '0':
         print("Logging out")
         break
@@ -89,3 +98,11 @@ class CustomerMenu:
   
   def display_branch(self, branch):
     print(f"ID: {branch['id']} | City: {branch['city']}")
+
+  def display_car_rent_booking(self, booking):
+    car = CarModel().find_by_id(booking['car_id'])
+    car_name = f"{car['manufacturer']} {car['model']}"
+    start_branch = BranchModel().find_by_id(booking['start_branch_id'])
+    finish_branch = BranchModel().find_by_id(booking['finish_branch_id'])
+    approve_status = 'Pending' if booking['is_approved'] == None else ('Yes' if booking['is_approved'] == 1 else 'No')
+    print(f"ID: {booking['id']} | {car_name} | Start Branch: {start_branch['city']} | Start Date: {booking['start_date']} | Finish Branch: {finish_branch['city']} | Finish Date: {booking['finish_date']}  | Total Cost: {booking['total_cost']} | Approved: {approve_status}")
