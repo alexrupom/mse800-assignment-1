@@ -31,7 +31,7 @@ class AdminBranchActivityMenu:
         for branch in branches:
           self.display_branch(branch)
         while True:
-          branch_id = input("Select branch ID: ")
+          branch_id = int(input("Select branch ID: "))
           branch = BranchModel().find_by_id(branch_id)
           if branch:
             BranchActivityModel().create(branch_activity_form.name, branch_activity_form.description, branch_activity_form.cost, branch_id)
@@ -54,7 +54,7 @@ class AdminBranchActivityMenu:
             for branch in branches:
               self.display_branch(branch)
             while True:
-              branch_id = input("Select branch ID: ")
+              branch_id = int(input("Select branch ID: "))
               branch = BranchModel().find_by_id(branch_id)
               if branch:
                 BranchActivityModel().update(branch_activity_form.name, branch_activity_form.description, branch_activity_form.cost, branch_id, branch_activity_id)

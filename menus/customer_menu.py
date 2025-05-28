@@ -44,9 +44,9 @@ class CustomerMenu:
         for branch in branches:
           self.display_branch(branch)
         while True:
-          start_branch_id = input("Select ID of branch from which you would like to start: ")
+          start_branch_id = int(input("Select ID of branch from which you would like to start: "))
           start_branch = BranchModel().find_by_id(start_branch_id)
-          finish_branch_id = input("Select ID of branch from which you would like to finish: ")
+          finish_branch_id = int(input("Select ID of branch from which you would like to finish: "))
           finish_branch = BranchModel().find_by_id(finish_branch_id)
           if start_branch and finish_branch:
             print(f"\nDisplaying all available cars in branch: {start_branch['city']}")
@@ -55,7 +55,7 @@ class CustomerMenu:
               for car in cars:
                 self.display_car(car)
               while True:
-                car_id = input("Select ID of car that you would like to rent: ")
+                car_id = int(input("Select ID of car that you would like to rent: "))
                 car = CarModel().find_for_rent(car_id, start_branch_id)
                 if car:
                   car_rent_booking_form = CarRentBookingForm(car)

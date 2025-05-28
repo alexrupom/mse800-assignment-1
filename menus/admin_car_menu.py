@@ -33,7 +33,7 @@ class AdminCarMenu:
         for branch in branches:
           self.display_branch(branch)
         while True:
-          branch_id = input("Select branch ID: ")
+          branch_id = int(input("Select branch ID: "))
           branch = BranchModel().find_by_id(branch_id)
           if branch:
             CarModel().create(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period, car_form.cost_per_km, car_form.cost_per_day, branch_id)
@@ -55,7 +55,7 @@ class AdminCarMenu:
             for branch in branches:
               self.display_branch(branch)
             while True:
-              branch_id = input("Select branch ID: ")
+              branch_id = int(input("Select branch ID: "))
               branch = BranchModel().find_by_id(branch_id)
               if branch:
                 CarModel().update(car_form.manufacturer, car_form.model, car_form.year, car_form.mileage, car_form.minimum_rent_period, car_form.maximum_rent_period, car_form.cost_per_km, car_form.cost_per_day, branch_id, car_id)

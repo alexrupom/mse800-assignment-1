@@ -28,10 +28,8 @@ class CalculateTotalCost:
     lat1, lon1 = self.start_branch['latitude'], self.start_branch['longitude']
     lat2, lon2 = self.finish_branch['latitude'], self.finish_branch['longitude']
 
-    # Convert degrees to radians
     lat1, lon1, lat2, lon2 = map(radians, [lat1, lon1, lat2, lon2])
 
-    # Haversine formula
     dlat = lat2 - lat1
     dlon = lon2 - lon1
 
