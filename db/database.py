@@ -6,7 +6,6 @@ from db.migration import (
     create_branch_activity_table,
     create_car_rent_booking_table
 )
-from db.seed import create_default
 
 # List of all table creation functions
 TABLE_CREATORS = [
@@ -25,13 +24,9 @@ def create_connection():
 
 # Creates all necessary tables in the database.
 def create_tables():
-  with create_connection() as connection:
-    cursor = connection.cursor()
-    for create_table in TABLE_CREATORS:
-      create_table(cursor)
-    connection.commit()
-
-# Initializes the database by creating required tables.
-def prepare_database():
-  create_tables()
-  create_default()
+  conn = create_connection()
+  cursor = conn.cursor()
+  for create_table in TABLE_CREATORS:
+    create_table(cursor)
+  conn.commit()
+  conn.close()
