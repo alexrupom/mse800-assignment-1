@@ -39,3 +39,16 @@ class CarRentBooking(BaseModel):
   def find_all_by_car_id(self, car_id):
     car_rent_bookings = self.find_all_entities("SELECT * FROM car_rent_bookings WHERE car_id = ?", (car_id,))
     return car_rent_bookings
+
+  def find_all_by_start_branch_id(self, start_branch_id):
+    car_rent_bookings = self.find_all_entities("SELECT * FROM car_rent_bookings WHERE start_branch_id = ?", (start_branch_id,))
+    return car_rent_bookings
+  
+  def find_all_by_finish_branch_id(self, finish_branch_id):
+    car_rent_bookings = self.find_all_entities("SELECT * FROM car_rent_bookings WHERE start_branch_id = ?", (finish_branch_id,))
+    return car_rent_bookings
+  
+  def find_all_by_branch_activity_id(self, branch_activity_id):
+    car_rent_bookings = self.find_all_entities("SELECT * FROM car_rent_bookings WHERE branch_activity_id = ?", (branch_activity_id,))
+    return car_rent_bookings
+

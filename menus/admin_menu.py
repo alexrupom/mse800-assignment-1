@@ -1,4 +1,5 @@
 from models.user_model import UserModel
+from models.car_rent_booking_model import CarRentBooking
 from forms.user_form import UserForm
 from menus.admin_car_menu import AdminCarMenu
 from menus.admin_branch_menu import AdminBranchMenu
@@ -83,9 +84,13 @@ class AdminMenu:
           user_id = int(input("Enter user ID to delete: "))
           user = UserModel().find_by_id(user_id)
           if user:
-            self.display_user(user)
-            UserModel().delete(user['id'])
-            print("Deleted successfully.")
+            bookings = CarRentBooking().find_all_by_customer_user_id(user['id'])
+            if any(bookings):
+              print("User cannot be delete as it is being used.")
+            else:
+              self.display_user(user)
+              UserModel().delete(user['id'])
+              print("Deleted successfully.")
             break
           else:
             print(f"User not found ID:{user_id}")
