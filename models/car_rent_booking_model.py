@@ -35,3 +35,7 @@ class CarRentBooking(BaseModel):
   def find_all_by_unapproved(self):
     car_rent_bookings = self.find_all_entities("SELECT * FROM car_rent_bookings WHERE admin_approver_user_id = ?", (None,))
     return car_rent_bookings
+  
+  def find_all_by_car_id(self, car_id):
+    car_rent_bookings = self.find_all_entities("SELECT * FROM car_rent_bookings WHERE car_id = ?", (car_id,))
+    return car_rent_bookings

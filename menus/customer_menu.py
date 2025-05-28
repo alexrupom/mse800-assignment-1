@@ -81,8 +81,12 @@ class CustomerMenu:
               print(f"Branch is not found IDs: {start_branch_id} and {finish_branch_id}")
       elif choice == '5':
         bookings = CarRentBooking().find_all_by_customer_user_id(self.current_user['id'])
-        for booking in bookings:
-          self.display_car_rent_booking(booking)
+        if any(bookings):
+          for booking in bookings:
+            self.display_car_rent_booking(booking)
+          print("Payment is done at the branch you start your")
+        else:
+          print('No car rent booking')
       elif choice == '0':
         print("Logging out")
         break
