@@ -1,6 +1,7 @@
 from models.car_model import CarModel
 from models.branch_model import BranchModel
 from models.car_rent_booking_model import CarRentBooking
+from models.user_model import UserModel
 from forms.car_form import CarForm
 
 class AdminCarMenu:
@@ -126,4 +127,5 @@ class AdminCarMenu:
     start_branch = BranchModel().find_by_id(booking['start_branch_id'])
     finish_branch = BranchModel().find_by_id(booking['finish_branch_id'])
     approve_status = 'Pending' if booking['is_approved'] == None else ('Yes' if booking['is_approved'] == 1 else 'No')
-    print(f"ID: {booking['id']} | {car_name} | Start Branch: {start_branch['city']} | Start Date: {booking['start_date']} | Finish Branch: {finish_branch['city']} | Finish Date: {booking['finish_date']}  | Total Cost: {booking['total_cost']} | Approved: {approve_status}")
+    customer = UserModel().find_by_id(booking['customer_user_id'])
+    print(f"ID: {booking['id']} | {car_name} | Customer: {customer['name']} | Start Branch: {start_branch['city']} | Start Date: {booking['start_date']} | Finish Branch: {finish_branch['city']} | Finish Date: {booking['finish_date']}  | Total Cost: {booking['total_cost']} | Approved: {approve_status}")

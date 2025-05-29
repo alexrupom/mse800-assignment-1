@@ -209,6 +209,7 @@ car-rental-system/
 - Mobile application
 - Advanced search and filtering
 - Customer loyalty program
+- Add Google Maps integration for branch activities and branch locations
 
 ## 📄 License
 
