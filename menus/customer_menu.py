@@ -19,7 +19,7 @@ class CustomerMenu:
       print("2. Update Profile")
       print("3. View Available Cars")
       print("4. Rent A Car")
-      print("5. View Rent bookings")
+      print("5. View Car Rent bookings")
       print("0. Logout")
 
       choice = input("Select an option: ")

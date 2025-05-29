@@ -22,6 +22,7 @@ class BaseForm:
       return False
   
   # Generic method to handle validated email input which also check if the email is in correct format with regex.
+  @staticmethod
   def is_email_valid(email):
     pattern = r'^[\w\.-]+@[\w\.-]+\.\w+$'
     return re.match(pattern, email) is not None

@@ -18,11 +18,14 @@ class CalculateTotalCost:
 
     total_rent_cost = total_distance_cost if total_distance_cost > total_days_cost else total_days_cost
 
+    # when there is branch activity selected by customer the cost is added.
     if self.branch_activity:
       return total_rent_cost + self.branch_activity['cost']
     else:
       return total_rent_cost
 
+  # Uses haversine to calculate distance between start and finish branch.
+  # As latitude and longitude is provided for each branch we can calculate distance using those.
   def calculate_haversine_distance(self):
     radius = 6371.0
 
