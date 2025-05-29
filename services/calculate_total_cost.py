@@ -1,6 +1,7 @@
 from math import radians, sin, cos, sqrt, atan2
 
 class CalculateTotalCost:
+  # Calculates the price for renting a car.
   def __init__(self, car, car_rent_booking_form, start_branch, finish_branch, branch_activity = None):
     self.car = car
     self.car_rent_booking_form = car_rent_booking_form
@@ -17,11 +18,14 @@ class CalculateTotalCost:
 
     total_rent_cost = total_distance_cost if total_distance_cost > total_days_cost else total_days_cost
 
+    # when there is branch activity selected by customer the cost is added.
     if self.branch_activity:
       return total_rent_cost + self.branch_activity['cost']
     else:
       return total_rent_cost
 
+  # Uses haversine to calculate distance between start and finish branch.
+  # As latitude and longitude is provided for each branch we can calculate distance using those.
   def calculate_haversine_distance(self):
     radius = 6371.0
 

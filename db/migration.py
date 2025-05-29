@@ -31,8 +31,8 @@ def create_branch_table(cursor):
     CREATE TABLE IF NOT EXISTS branches (
       id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
       city TEXT NOT NULL,
-      latitude INTEGER NOT NULL,
-      longitude INTEGER NOT NULL
+      latitude REAL NOT NULL,
+      longitude REAL NOT NULL
     )
   ''')
 

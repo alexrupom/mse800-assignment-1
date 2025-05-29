@@ -2,6 +2,7 @@ import sqlite3
 from models.base_model import BaseModel
 
 class CarModel(BaseModel):
+  # Contains methods to handle car table's CRUD and queries
   def create(self, manufacturer, model, year, mileage, minimum_rent_period, maximum_rent_period, cost_per_km, cost_per_day, branch_id):
     try:
       self.create_entity(

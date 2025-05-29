@@ -1,6 +1,7 @@
 from db.database import create_connection
 
 class BaseModel:
+  # Contains all generic methods for create, update, delete, find and find all which are used by children classes
   def __init__(self):
     self.conn = create_connection()
     self.cursor = self.conn.cursor()

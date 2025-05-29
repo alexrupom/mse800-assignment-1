@@ -4,6 +4,7 @@ from models.car_rent_booking_model import CarRentBooking
 from forms.branch_activity_form import BranchActivityForm
 
 class AdminBranchActivityMenu:
+  # CLI for admin to manage branch activities
   def __init__(self, current_user):
     self.current_user = current_user
 

@@ -2,6 +2,7 @@ import sqlite3
 from models.base_model import BaseModel
 
 class UserModel(BaseModel):
+  # Contains methods to handle user table's CRUD and queries
   def create(self, name, email, password, is_admin = False):
     try:
       self.create_entity("INSERT INTO users (name, email, password, is_admin) VALUES (?, ?, ?, ?)", (name, email, password, is_admin))
