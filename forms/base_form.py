@@ -14,7 +14,7 @@ class BaseForm:
   
   # Generic method to handle validated date input.
   @staticmethod
-  def is_valid_date(self, value):
+  def is_valid_date(value):
     date_format = "%d-%m-%Y"
     try:
       return datetime.strptime(value, date_format)

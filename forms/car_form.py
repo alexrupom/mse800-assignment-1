@@ -15,7 +15,7 @@ class CarForm(BaseForm):
   def take_input(self):
     while True:
       manufacturer = input("Enter manufacturer: ")
-      if self.is_string_field_valid(manufacturer):
+      if self.is_field_valid(manufacturer):
         self.manufacturer = manufacturer.strip()
         break
       else:
@@ -23,7 +23,7 @@ class CarForm(BaseForm):
 
     while True:
       model = input("Enter model: ")
-      if self.is_string_field_valid(model):
+      if self.is_field_valid(model):
         self.model = model.strip()
         break
       else:

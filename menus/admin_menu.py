@@ -33,7 +33,7 @@ class AdminMenu:
         self.display_user(self.current_user)
       elif choice == '2':
         print("Updating profile")
-        self.display_user(user)
+        self.display_user(self.current_user)
         user_form = UserForm()
         user_form.take_input()
         UserModel().update(user_form.name, user_form.email_address, user_form.password, self.current_user['id'])
