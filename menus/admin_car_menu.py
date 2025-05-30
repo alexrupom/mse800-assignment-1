@@ -88,25 +88,30 @@ class AdminCarMenu:
         bookings = CarRentBooking().find_all()
         for booking in bookings:
           self.display_car_rent_booking(booking)
+
         if any(bookings):
-          while True:
-            booking_id = int(input("Enter booking ID to approve/reject: "))
-            booking = CarRentBooking().find_by_id(booking_id)
-            if booking:
-              self.display_car_rent_booking(booking)
-              print("1. Approve")
-              print("2. Reject")
-              approve_choice = input("Select 1 to approve and 2 reject: ")
-              if approve_choice == '1':
-                CarRentBooking().update_approved(True, booking_id)
-                print("Booking is approved successfully")
+          print("1. You would you like to Approve or Reject any car rent booking?")
+          print("0. No")
+          admin_car_choice = input("Select an option: ")
+          if admin_car_choice == '1':
+            while True:
+              booking_id = int(input("Enter booking ID to approve/reject: "))
+              booking = CarRentBooking().find_by_id(booking_id)
+              if booking:
+                self.display_car_rent_booking(booking)
+                print("1. Approve")
+                print("2. Reject")
+                approve_choice = input("Select 1 to approve and 2 reject: ")
+                if approve_choice == '1':
+                  CarRentBooking().update_approved(True, booking_id)
+                  print("Booking is approved successfully")
+                else:
+                  CarRentBooking().update_approved(False, booking_id)
+                  CarModel().update_available(True, booking['car_id'])
+                  print("Booking is rejected successfully. Now the car is available for rent.")
+                break
               else:
-                CarRentBooking().update_approved(False, booking_id)
-                CarModel().update_available(True, booking['car_id'])
-                print("Booking is rejected successfully. Now the car is available for rent.")
-              break
-            else:
-              print(f"Car Rent booking not found ID:{booking_id}")
+                print(f"Car Rent booking not found ID:{booking_id}")
         else:
           'No car booking available'
       elif choice == '0':
